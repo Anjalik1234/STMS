@@ -1,0 +1,16 @@
+from rest_framework import serializers
+from django.utils import timezone
+from datetime import timedelta
+class AttendanceStatsSerializer(serializers.Serializer):
+    """
+    Aggregated attendance statistics for reporting.
+    """
+    
+    user = UserMiniSerializer()
+    total_meetings = serializers.IntegerField()
+    attended_count = serializers.IntegerField()
+    attendance_rate = serializers.FloatField()
+    avg_participation_score = serializers.FloatField()
+    total_chat_messages = serializers.IntegerField()
+    late_joins = serializers.IntegerField()
+    early_departures = serializers.IntegerField(
